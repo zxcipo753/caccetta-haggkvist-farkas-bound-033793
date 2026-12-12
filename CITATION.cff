@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results or the accompanying certificates."
+title: "Directed triangles at minimum outdegree 0.33793n"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: Apache-2.0
+repository-code: "https://github.com/zxcipo753/caccetta-haggkvist-farkas-bound-033793"
+keywords:
+  - Caccetta–Häggkvist conjecture
+  - oriented graphs
+  - directed triangles
+  - flag algebras
+  - Farkas lemma
+preferred-citation:
+  type: unpublished
+  title: "Directed triangles at minimum outdegree 0.33793n"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-released: "2026-12-12"
+  url: "https://github.com/zxcipo753/caccetta-haggkvist-farkas-bound-033793"
+  notes: "Preprint"

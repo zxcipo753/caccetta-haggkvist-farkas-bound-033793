@@ -1,0 +1,36 @@
+{
+  "title": "Directed triangles at minimum outdegree 0.33793n",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "description": "<p>The supremum of the minimum outdegree ratios of nonempty finite oriented graphs without a directed triangle lies in [1/3, 33793/100000). Every such graph on n &gt; 1 vertices has minimum outdegree strictly less than 0.33793(n − 1). In a nonempty loopless simple digraph, minimum outdegree at least 0.33793n forces a directed cycle of length at most three. The one-third threshold follows for all orders through 74, for orders congruent to 1 modulo 3 through 217, and for orders congruent to 2 modulo 3 through 146.</p><p>For any upper bound b &lt; 1 on the supremum, the ordered weight of distinct nonadjacent pairs is at least (1 − b)k²/b, where k is the minimum outgoing weight. Minimization yields a Farkas multiplier supported on tight vertices, to which the reversed degree bound applies. For b = 0.33827, each nonempty common out-neighborhood satisfies d² ≤ (64/125)m, where d is its minimum outdegree and m counts its ordered missing pairs. Three six-position flag certificates then lower the threshold to 0.33793.</p><p>Minimal weighted counterexamples satisfy inverse positivity, an arc-deletion criterion and a contraction inequality for closed out-balls of radius two. When n is a power of four with n ≥ 16 and s = n/4, the lexicographic power of the directed four-cycle and the interval circulant with steps 1 through (n − 1)/3 have outdegree (n − 1)/3 and differ under every relabelling on at least ns(s − 1)/(6(n − 2)) unordered pairs, a lower bound asymptotic to n²/96.</p>",
+  "keywords": [
+    "Caccetta–Häggkvist conjecture",
+    "oriented graphs",
+    "directed triangles",
+    "flag algebras",
+    "Farkas lemma"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/caccetta-haggkvist-farkas-bound-033793",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

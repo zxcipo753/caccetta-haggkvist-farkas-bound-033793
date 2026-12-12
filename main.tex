@@ -1,0 +1,1171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.32in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,array,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{inkblue}{RGB}{25,66,100}
+\hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  pdftitle={Directed triangles at minimum outdegree 0.33793n},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\urlstyle{same}
+\emergencystretch=1.4em
+\raggedbottom
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Peiwei Wu and Qian Peng}
+\fancyhead[R]{\small Directed triangles at minimum outdegree \(0.33793n\)}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{Directed triangles at minimum outdegree \(0.33793n\)}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the supremum of the minimum outdegree ratios of
+directed-triangle-free oriented graphs is strictly less than \(0.33793\).
+In particular, every such graph on \(n>1\) vertices has minimum outdegree
+less than \(0.33793(n-1)\). The main ingredient converts any upper bound
+\(b<1\) on the supremum into the inequality
+\(\delta^+(H)^2\le 2b\gamma(H)/(1-b)\), where \(\gamma(H)\) counts
+unordered nonadjacent pairs. We minimize their weighted count and apply
+the reversed degree bound to a Farkas multiplier supported on tight
+vertices. This gives a stronger inequality on common out-neighborhoods
+in Umaru's six-position flag system. Three further exact rational
+certificates then give the stated bound.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How large can the minimum outdegree of an oriented graph be if it has
+no directed triangle? In the interval circulant \(D_k\) of Behzad,
+Chartrand and Wall~\cite{BCW}, each vertex of \(\mathbb Z/(3k+1)\mathbb Z\)
+sends arcs to the next \(k\) vertices. Three steps advance by at most \(3k\),
+so they cannot return to their starting point. The triangle case of the
+Caccetta--H\"aggkvist conjecture~\cite{CH} asserts that the strict
+inequality \(\delta^+(G)<|G|/3\) holds for every nonempty oriented
+graph \(G\) with no directed triangle.
+
+All graphs in the paper are finite. An oriented graph has no loops,
+parallel arcs or opposite arcs. A triangle is a directed cycle of
+length three, and we write \(n=|G|\) for the number of vertices. Put
+\[
+ c_*=\sup\left\{\frac{\delta^+(G)}{|G|}\ \middle|\
+ G\text{ is a nonempty triangle-free oriented graph}\right\}.
+\]
+
+\begin{theorem}\label{thm:main}
+We have
+\[
+              \frac13\le c_*<q=\frac{33793}{100000}=0.33793 .
+\]
+Every nonempty oriented graph with \(\delta^+(G)\ge qn\) contains a
+triangle. Every triangle-free oriented graph of order \(n>1\) satisfies
+\(\delta^+(G)<q(n-1)\). In a nonempty loopless simple digraph,
+minimum outdegree at least \(qn\) forces a directed cycle of length
+at most three.
+\end{theorem}
+
+The difference \(q-1/3\) is \(1379/300000\). The conjecture at \(1/3\)
+remains open. The factor \(n-1\) in Theorem~\ref{thm:main} has a useful
+effect on rounding. The theorem alone gives the conjectured threshold
+\(\lceil n/3\rceil\) for every \(n\le 74\), for \(n\equiv1\pmod 3\) up
+to \(217\), and for \(n\equiv2\pmod 3\) up to \(146\).
+
+\subsection*{The local estimate}
+
+A standard way to exploit the exclusion of triangles is to look inside
+the out-neighborhood of a vertex \(v\). No arc can go from this set to
+an in-neighbor of \(v\). If few vertices remain outside the two
+neighborhoods, a large part of the outdegree of each out-neighbor must
+therefore be attained inside the set. Induction bounds this internal
+minimum outdegree in terms of the size of the set. A second bound, in
+terms of the pairs missing inside it, can be much stronger when many
+of its vertices are adjacent.
+
+Write \(\gamma(H)\) for the number of unordered pairs of distinct
+nonadjacent vertices of \(H\), and \(\beta(H)\) for the minimum number
+of arcs whose removal makes \(H\) acyclic. As in
+Hamburger, Haxell and Kostochka~\cite{HHK}, an estimate
+\(\beta(H)\le\alpha\gamma(H)\) gives
+\[
+             \delta^+(H)^2\le 2\alpha\gamma(H).
+\]
+Indeed, in a topological order after the deletion, the last \(d\)
+vertices, where \(d=\delta^+(H)\), have lost at least \(d,d-1,\ldots,1\)
+outgoing arcs, counted from the end. For triangle-free oriented graphs,
+Chudnovsky, Seymour and Sullivan~\cite{CSS} proved the feedback arc
+bound with coefficient \(1\), Dunkum, Hamburger and P\'or~\cite{DHP}
+with \(0.88\), and Chen, Karson, Liu and Shen~\cite{CKLS} with
+\(1077/1250=0.8616\).
+
+We obtain the needed degree estimate directly. In Lemma~\ref{lem:missing},
+an upper bound \(c_*\le b<1\) gives the coefficient \(b/(1-b)\) on
+every induced subgraph, even with vertex weights. The key is to choose
+two weightings together. In the first, certain vertices attain the
+minimum outgoing weight. The second is supported on these very
+vertices and measures, by its incoming weight, the first weighting's
+mass on nonneighbors. This permits a second use of the bound \(b\),
+with all arcs reversed. Each improvement of the global bound can thus
+strengthen the local estimate used in the next step.
+
+\subsection*{Earlier bounds and the certificates used here}
+
+Shen~\cite{Shen} obtained the coefficient \(3-\sqrt7\), and
+Hamburger, Haxell and Kostochka~\cite{HHK} obtained \(0.35312\).
+Jan Hladk\'y, Daniel Kr\'al' and Sergey Norin~\cite{HKN} combined
+neighborhood induction and the missing-pair estimate with
+Razborov's flag algebras~\cite{Razborov} to reach \(0.3465\).
+They also report in~\cite[Section~5.2]{HKN} a six-vertex bound of
+\(0.3388\) due to de Joannis de Verclos, Sereni and Volec.
+Samuel Burbulla~\cite{Burbulla} gave a Lean~4 proof at \(0.3395\).
+Chucheng Xiang~\cite{Xiang} obtained exact order-six certificates at
+\(0.3385\) using the Chen--Karson--Liu--Shen bound and at \(0.3387\)
+using the Chudnovsky--Seymour--Sullivan bound.
+
+Our starting point is Nakamoto Umaru's six-position system~\cite{Umaru}.
+Umaru's final certificate uses the feedback arc set bound
+\(\beta(H)\le\alpha\gamma(H)\) with \(\alpha=1037/1250=0.8296\)
+and has exact endpoint
+\[
+        \frac{491353450461462518}{1452728700789264675}
+         \simeq 0.33822795 .
+\]
+The first three certificates in Table~\ref{tab:stages}, reaching
+\(0.3445\), \(0.3416\) and \(0.33827\), are Umaru's. We re-encode
+their coefficients and independently reconstruct and check all their
+flag products in the accompanying
+\href{https://github.com/zxcipo753/caccetta-haggkvist-farkas-bound-033793}{\texttt{verify.py}}.
+The Stage~3 certificate uses \(\alpha=83/100\). For Stages~4--6 we start from
+Umaru's \(0.33823\) factors and reoptimize the factors and linear
+multipliers for each interval. Lemma~\ref{lem:missing} lets us use
+\(64/125\) as the coefficient of \(2\gamma(H)\) in the bound on
+\(\delta^+(H)^2\). We make no such claim for \(\beta(H)\).
+The proof uses no feedback arc set theorem at any stage.
+
+Sections~\ref{sec:missing}--\ref{sec:closure} prove the strict upper
+bound. Section~\ref{sec:products} completes the proof of
+Theorem~\ref{thm:main} by substitution and gives the weighted and
+finite-order consequences. Section~\ref{sec:structure} develops
+necessary conditions for a minimal weighted counterexample and
+compares two families attaining outdegree \((n-1)/3\).
+
+\section{A weighted missing-pair inequality}\label{sec:missing}
+
+For a vertex \(i\) of an oriented graph with vertex set \(V\), put
+\[
+ O_i=N^+(i),\qquad I_i=N^-(i),\qquad
+ Z_i=V\setminus(O_i\cup I_i\cup\{i\}).
+\]
+Write \(w(X)=\sum_{i\in X}w_i\). Let \(A\) be the adjacency matrix
+with tails indexing rows, let \(J\) be the all-ones matrix, and set
+\[
+ B=J-I-A-A^{\mathsf T}.
+\]
+Thus \((Bw)_i=w(Z_i)\), and \(w^{\mathsf T}Bw\) counts ordered
+missing pairs with their product weights. Its diagonal contribution
+is zero.
+
+Suppose \(0<b<1\) and \(c_*\le b\). For every positive weighting of a
+nonempty triangle-free oriented graph we have
+\begin{equation}\label{eq:weighted}
+  \min_i w(O_i)\le b\,w(V),\qquad
+  \min_i w(I_i)\le b\,w(V).
+\end{equation}
+For rational weights, clear denominators and replace each vertex by
+an independent set of the indicated size, inserting all arcs prescribed
+by the original graph between sets. A triangle would project to a
+triangle. The first inequality follows from the definition of \(c_*\),
+and the second follows by reversal. Continuity of a minimum of finitely
+many linear functions gives the real case. We may use either inequality
+on any nonempty induced subgraph.
+
+\begin{lemma}[Farkas multipliers and missing pairs]\label{lem:missing}
+Let \(c_*\le b<1\) with \(b>0\). In every nonempty triangle-free
+oriented graph \(H\) with positive vertex weights \(w\), put
+\(k=\min_i w(O_i)\). Then
+\begin{equation}\label{eq:missing}
+                 w^{\mathsf T}Bw\ge\frac{1-b}{b}\,k^2 .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:holes}
+                \delta^+(H)^2\le\frac{b}{1-b}\,2\gamma(H).
+\end{equation}
+\end{lemma}
+
+For \(N=|H|\), put \(\eta=\delta^+(H)/N\) and \(\rho=|E(H)|/N^2\).
+Since \(2\gamma(H)=N(N-1)-2|E(H)|\), the unweighted bound
+\eqref{eq:holes} is equivalent to
+\[
+                 \rho\le\frac{1-1/N}{2}-\frac{1-b}{2b}\eta^2 .
+\]
+This is an instance of the tradeoff between minimum and average
+outdegree studied by Sullivan~\cite{Sullivan}. Our Farkas multiplier
+argument proves the weighted inequality~\eqref{eq:missing} directly,
+replacing the feedback arc set hypothesis in the local estimate.
+
+The two minima in~\eqref{eq:weighted} may occur at different vertices.
+For the proof we need a vertex with small incoming weight at which an
+outgoing constraint is tight. Minimizing the missing-pair weight
+produces a multiplier that imposes exactly this support condition.
+
+\begin{proof}
+The case \(k=0\) is immediate. Otherwise \(w/k\) is feasible for
+\(Ax\ge\one\). Among all nonempty induced subgraphs of \(H\) and all
+vectors \(x\) on them satisfying
+\[
+                       x\ge0,\qquad Ax\ge\one,
+\]
+minimize \(h=x^{\mathsf T}Bx\), using the matrices of the chosen
+subgraph. Truncating each coordinate at one preserves feasibility,
+since each constraint is a sum of coordinates with lower bound one.
+The objective cannot increase under truncation. Compactness on each
+unit cube and finiteness of the family give a minimum. Delete the
+vertices of weight zero. The remaining support is nonempty, and the
+constraints on it and the value of \(h\) are preserved. We now have
+\(x>0\) at a minimum for the problem without upper bounds on \(x\).
+
+Let \(S=\{i:(Ax)_i=1\}\). We claim that there is a vector \(p\) with
+\begin{equation}\label{eq:mult}
+              p\ge0,\qquad \operatorname{supp}p\subseteq S,\qquad
+              Bx=A^{\mathsf T}p.
+\end{equation}
+If \((Az)_i\ge0\) on \(S\), then \(x+tz\) is feasible for sufficiently
+small \(t>0\). All other rows have strict slack and every coordinate
+of \(x\) is positive. Taking the right derivative of the objective
+gives \(z^{\mathsf T}Bx\ge0\).
+
+For completeness, let \(K\) be the cone generated by the vectors
+\(A^{\mathsf T}e_i\) for \(i\in S\), where \(e_i\) is the \(i\)-th unit
+vector. It is closed. Each generator is nonnegative with coordinate
+sum at least one, so in a convergent sequence of conic combinations
+the sums of the coefficients are bounded. A subsequence of the
+coefficient vectors converges and represents the limit. If \(u=Bx\)
+were outside \(K\), choose a closest point \(v\in K\), which exists
+by restricting to a sufficiently large closed ball. Moving from \(v\)
+toward any \(y\in K\) gives
+\[
+                  (v-u)^{\mathsf T}(y-v)\ge0 .
+\]
+Taking \(y=0,2v\) gives \((v-u)^{\mathsf T}v=0\). Hence \(z=v-u\)
+pairs nonnegatively with every generator, whereas
+\(z^{\mathsf T}u=-\|v-u\|^2<0\). This contradicts the derivative
+inequality and proves~\eqref{eq:mult}. This projection argument
+requires no convexity of \(x^{\mathsf T}Bx\).
+
+By tightness on the support of \(p\) and by~\eqref{eq:mult},
+\begin{equation}\label{eq:transfer}
+               p(V)=p^{\mathsf T}Ax=h,\qquad
+               p(I_i)=x(Z_i)\quad(i\in V),
+\end{equation}
+where \(V\) now denotes the minimizing support. We have \(h>0\).
+Indeed, \(h=0\) with \(x>0\) would make the graph a tournament.
+A triangle-free tournament is transitive, since \(i\to j\to l\)
+forces \(i\to l\). Its sink violates \(Ax\ge\one\).
+
+Fix \(i\in S\). Since \(x(O_i)=1\), the first inequality
+in~\eqref{eq:weighted} on \(O_i\) supplies a vertex \(j\in O_i\)
+with \(x(O_j\cap O_i)\le b\). No arc goes from \(O_i\) to \(I_i\),
+and \(j\) cannot send an arc to \(i\). Consequently
+\begin{equation}\label{eq:tight}
+               1\le x(O_j)\le b+x(Z_i)=b+p(I_i).
+\end{equation}
+This holds for every \(i\in S\). Apply the second inequality
+in~\eqref{eq:weighted} to the graph induced by \(\{i:p_i>0\}\)
+with weights \(p\). It gives some \(i\) in this set with
+\(p(I_i)\le b h\), since the omitted vertices have zero \(p\)-weight.
+This \(i\) belongs to \(S\), so~\eqref{eq:tight} gives \(1-b\le bh\).
+The original vector \(w/k\) was feasible, whence
+\(w^{\mathsf T}Bw/k^2\ge h\). This proves~\eqref{eq:missing}.
+Unit weights give~\eqref{eq:holes}.
+\end{proof}
+
+In particular, once Stage~3 gives \(b=33827/100000\), we can use
+\[
+             \frac{b}{1-b}=\frac{33827}{66173}
+                     <\frac{64}{125}=0.512 .
+\]
+The improvement concerns the minimum outdegree inside each common
+out-neighborhood. It requires no estimate of the cost of making that
+neighborhood acyclic.
+
+\section{Finite extremality and pointwise inequalities}\label{sec:local}
+
+\subsection{A finite maximum}
+
+Fix a positive integer \(N\). Among all nonempty triangle-free oriented
+graphs of order at most \(N\), take a graph \(G\) maximizing
+\(\delta^+(G)/|G|\). Write \(n=|G|\) and \(c=\delta^+(G)/n\).
+Delete surplus outgoing arcs at each vertex until each outdegree
+equals \(cn\). The graph remains triangle-free and attains the same
+maximum. In particular,
+\begin{equation}\label{eq:finite}
+       |O_i|=cn\quad(i\in V),\qquad
+       \delta^+(G[X])\le c|X|\quad(\varnothing\ne X\subseteq V).
+\end{equation}
+There is no indegree regularity assumption.
+
+We sample positions independently and uniformly from \(V=V(G)\)
+with replacement, and put an arc between positions precisely when
+their images have that arc. Two positions with equal images have no
+arc between them. The graph on the positions is oriented and
+triangle-free, since a triangle would have three distinct images.
+Given any list of exposed positions including \(v\), a fresh position
+\(x\) satisfies
+\begin{equation}\label{eq:degree}
+      \E\bigl[\one_{\{v\to x\}}-c\mid\text{exposed images}\bigr]=0.
+\end{equation}
+Thus any function of the exposed images, of either sign, can multiply
+the centered indicator inside the expectation.
+
+\subsection{Common out-neighborhoods}
+
+Expose \(k\) ordered roots \(v_1,\ldots,v_k\), identifying a root with
+its image when taking neighborhoods. The first \(o\) roots are active,
+where \(1\le o\le k\). Set
+\[
+ U=\bigcap_{i=1}^{o}O_{v_i},\qquad
+ E=V\setminus\bigcup_{i=1}^{o}I_{v_i},\qquad R=E\setminus U,\qquad
+ u=\frac{|U|}{n},\quad s=\frac{|R|}{n}.
+\]
+We have \(U\subseteq E\). For example, with one active root \(v\),
+\(U=O_v\) and \(R=Z_v\cup\{v\}\). In particular a fresh draw of \(v\)
+itself contributes to \(s\).
+
+Call a root pattern \emph{admissible for the local inequalities} if
+there is a \(t\le k\) such that \(v_i\to v_t\) for every \(i\le o\)
+with \(i\ne t\). For \(t\le o\) this gives an active sink receiving
+an arc from each other active root. For \(t>o\) it exhibits a vertex
+in \(U\). This test only uses arcs between positions.
+
+Every vertex of \(U\) has all its out-neighbors in \(E\). Indeed, an
+arc from \(U\) to \(I_{v_i}\) completes a triangle through \(v_i\).
+It follows that
+\begin{equation}\label{eq:inside}
+       \delta^+(G[U])\ge n\max\{0,c-s\}
+                   \qquad\text{if } U\ne\varnothing .
+\end{equation}
+If \(U=\varnothing\), the witnessing root \(v_t\) must be active.
+An out-neighbor of \(v_t\) cannot send to \(v_t\) by orientation,
+or to any other active root \(v_i\) by the arc \(v_i\to v_t\) and
+triangle-freeness. Hence \(O_{v_t}\subseteq E=R\), so \(s\ge c\).
+Both arguments allow coincidences among the sampled images.
+
+\begin{lemma}[Pointwise inequalities]\label{lem:local}
+For an admissible root pattern and two independent fresh draws \(x,y\),
+let
+\[
+ \chi=\Pr(x,y\in U,\ x\not\to y,\ y\not\to x\mid\text{root images})
+      =\frac{2\gamma(G[U])+|U|}{n^2}.
+\]
+Then
+\begin{equation}\label{eq:ind}
+                      f=s+cu-c\ge0 .
+\end{equation}
+If \(c_*\le b<1\) and \(\alpha\ge b/(1-b)\), then for every \(r\ge0\),
+\begin{equation}\label{eq:quad}
+                    g_r=\alpha\chi+2r(s-c)+r^2\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The \(|U|\) equal-image pairs are precisely the extra outcomes beyond
+the ordered missing pairs in \(\chi\). For nonempty \(U\), combine
+\eqref{eq:inside} with~\eqref{eq:finite} to get \(c-s\le cu\).
+Using Lemma~\ref{lem:missing} on \(G[U]\) instead gives
+\[
+       \max\{0,c-s\}^2
+           \le\frac{2\alpha\gamma(G[U])}{n^2}\le\alpha\chi .
+\]
+If \(c>s\), this gives \(g_r\ge(r-(c-s))^2\). If \(c\le s\),
+all the terms in \(g_r\) are nonnegative. For empty \(U\) both
+claims follow from \(s\ge c\).
+\end{proof}
+
+The advantage of~\eqref{eq:quad} over the squared form of
+\eqref{eq:inside} is that the parameter \(c\) occurs only linearly.
+The parameter \(r\) may be fixed separately for each choice of roots
+and multiplier.
+
+\section{The finite flag calculation}\label{sec:flags}
+
+We describe the calculation with the data in \texttt{verify.py}.
+For each of six stages the data specify a linear combination of
+functions of a labelled graph on \(m=5\) or \(6\) positions. Its
+expectation is nonnegative by Section~\ref{sec:local}. After
+symmetrization its value will be strictly negative on each possible
+graph on the positions for the indicated range of \(c\).
+
+\subsection{Flags and scores}
+
+A flag on \(\ell\) positions with \(k\) roots specifies all arcs and
+nonadjacencies up to permutations fixing the first \(k\) positions
+pointwise. A record lists flags \(F_1,\ldots,F_t\) with the same
+ordered graph on the roots. Conditional on the root images, let \(z_i\)
+be the probability of observing \(F_i\) after sampling \(\ell-k\)
+additional positions. If the root graph is wrong, all \(z_i\) vanish.
+An unlisted flag contributes zero throughout.
+
+A linear record assigns an integer \(a_i\) to \(F_i\), with
+conditional mean \(\sum_i a_i z_i\). For a square record the data
+are integer rows \((w_j,v_j)\), where \(w_j>0\) and \(v_j\in\mathbb Z^t\).
+Use two lists of \(\ell-k\) fresh positions with the same roots.
+When the flags are \(F_i,F_h\), assign the entry \(Q_{ih}\), where
+\begin{equation}\label{eq:gram}
+           Q=\sum_j w_jv_jv_j^{\mathsf T},\qquad
+           z^{\mathsf T}Qz=\sum_j w_j(v_j^{\mathsf T}z)^2\ge0.
+\end{equation}
+The right-hand expression is the conditional mean of the assigned
+entry. The two lists are conditionally independent, even when a vertex
+appears in both. We inspect no pairs between the two lists of free
+positions.
+
+Multiply the assigned entry by the factor in Table~\ref{tab:rules}.
+For the last two rules write
+\[
+  s_x=\one_{\{x\in R\}},\qquad u_x=\one_{\{x\in U\}},\qquad
+  h_{xy}=\one_{\{x,y\in U,\ x\not\to y,\ y\not\to x\}}.
+\]
+The extra positions \(x,y\), when needed, are drawn independently of
+the flag lists given the roots. Only the local rules require the
+admissibility test of Section~\ref{sec:local}.
+
+\begin{table}[htbp]
+\centering
+\caption{The score of a record is its multiplier times the displayed
+factor. In paired rules the lower-case letter denotes a linear
+multiplier with nonnegative coefficients and the capital letter
+denotes a square.}\label{tab:rules}
+\small
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Rule & Multiplier & Factor & Extra positions\\
+\midrule
+\texttt{d} & Signed linear, one root \(v\) & \(\one_{\{v\to x\}}-c\) & 1\\
+\texttt{S} & Square & \(1\) & 0\\
+\texttt{i}, \texttt{I} & Nonnegative linear or square & \(s_x+cu_x-c\) & 1\\
+\texttt{c}, \texttt{C} & Nonnegative linear or square &
+   \(\alpha h_{xy}+2r(s_x-c)+r^2\) & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first flag occupies the first \(\ell\) positions. A square uses
+the \(k\) roots again together with the next \(\ell-k\) positions.
+The extra positions follow, bringing the total to \(m\) in every
+record. For example, a six-position \texttt{C} record with two roots
+and \(\ell=3\) uses positions \(1,2,3\) and \(1,2,4\) for the flags,
+and \(5,6\) for \(x,y\). Its conditional mean is
+\(z^{\mathsf T}Qz\,g_r\). Although \(Q_{ih}\) can be negative for
+particular flags, this mean is nonnegative.
+
+The degree record has mean zero by~\eqref{eq:degree}. For the other
+records the conditional mean is a nonnegative multiplier times one
+of \(1,f,g_r\), by~\eqref{eq:gram} and Lemma~\ref{lem:local}.
+When a root graph fails to match, the score is zero. Let \(L(H,c)\)
+be the sum of the record scores on the labelled graph \(H\), divided
+by the positive scale of the stage. Put
+\begin{equation}\label{eq:average}
+          D(H,c)=\frac{1}{m!}\sum_{\pi\in\mathfrak S_m} L(\pi H,c).
+\end{equation}
+For the random graph on the sampled positions, exchangeability gives
+\(\E D(H,c)=\E L(H,c)\ge0\). Moreover, \(D(H,c)\) is invariant under
+relabelling and affine in \(c\) for each fixed \(H\). Thus strict
+negativity at both endpoints for every isomorphism class suffices to
+exclude a whole interval.
+
+\subsection{The six certificates}
+
+Table~\ref{tab:stages} gives the finite calculation. Each decimal
+endpoint is an exact terminating rational. The two square columns
+count summands in~\eqref{eq:gram} for rule \texttt{S} and for rules
+\texttt{I}, \texttt{C} combined, respectively. Stage~1 uses only
+\texttt{d} and \texttt{S}, so its expectation argument needs only
+out-regularity.
+
+\begin{table}[htbp]
+\centering
+\caption{For each stage, the maximum of \(D(H,c)\) over all
+triangle-free oriented \(H\) of order \(m\) and both endpoints \(c\)
+is strictly less than the last entry.}\label{tab:stages}
+\small
+\begin{tabular}{@{}ccrrcrrc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Endpoints} & & \multicolumn{2}{c}{Squares} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+Stage & \(m\) & Lower & Upper & \(\alpha\) & Ordinary & Weighted & Bound\\
+\midrule
+1 & 5 & 0.3445  & 0.3445  & ---        & 38    & 0   & \(-10^{-6}\)\\
+2 & 5 & 0.3416  & 0.3445  & \(1\)      & 33    & 0   & \(-10^{-7}\)\\
+3 & 6 & 0.33827 & 0.3416  & \(83/100\) & 1,305 & 45  & \(-10^{-9}\)\\
+\midrule
+4 & 6 & 0.338   & 0.33827 & \(64/125\) & 1,719 & 101 & \(-10^{-11}\)\\
+5 & 6 & 0.33795 & 0.338   & \(64/125\) & 1,719 & 101 & \(-10^{-11}\)\\
+6 & 6 & 0.33793 & 0.33795 & \(64/125\) & 1,719 & 101 & \(-10^{-12}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, the two maxima for Stage~6 are
+\begin{align*}
+ \max_H D(H,0.33793)
+   &=-\frac{19926335767946259641153}{4410000000000000000000000000000000},\\
+ \max_H D(H,0.33795)
+   &=-\frac{1197253943043859642042501}{264600000000000000000000000000000000}.
+\end{align*}
+Each of Stages~4--6 has \(1{,}429\) signed degree coefficients,
+\(256\) nonzero linear coefficients for \(f\), and \(30\) for the
+quadratic inequalities. The ordinary squares occupy \(35\) blocks.
+The \(101\) weighted squares consist of \(71\) in five induction blocks
+and \(30\) in seven quadratic blocks. The factors have scale \(10^{12}\),
+giving a common scale \(10^{24}\) for the Gram entries and the linear
+coefficients before multiplication by the factors of
+Table~\ref{tab:rules}.
+
+\subsection{Reconstructing the integer calculation}\label{sec:arithmetic}
+
+The compressed data in \texttt{verify.py} are part of the proof.
+They specify the order, endpoints, \(\alpha\), scale and records for
+each stage. The following describes how to recover
+Table~\ref{tab:stages} directly from these integers.
+
+\paragraph{Reading a record.}
+A record contains its rule, \(k,o,\ell\), the rational \(r\), a list
+of flag identifiers, and one linear row or a list of square rows.
+Rationals are numerator-denominator pairs with positive denominator.
+For \texttt{c} and \texttt{C} the supplied tangents satisfy
+\(0<r\le1\). Other records have \(r=0\).
+Number the positions from zero for the encoding. In a flag identifier
+the pairs \(i<j\) occur in lexicographic order, starting at the low
+end of the word. Each occupies two bits, with \(0,1,2\) denoting,
+respectively, no arc, \(i\to j\), and \(j\to i\). The value \(3\) is
+forbidden. Move the field for \(i,j\) to bit offset \(j(j-1)+2i\).
+This places the pairs involving each newly added vertex in one column.
+
+For each flag list all distinct words obtained by permuting the free
+positions while fixing the roots. Check that the lists for different
+coordinates of a record are disjoint and that the induced root graphs
+agree. Check the dimensions, signs, number of positions and, for
+local rules, the sink or common successor among the roots. Form each
+Gram matrix by the integer sum in~\eqref{eq:gram}.
+
+\paragraph{Evaluating a labelled word.}
+For a linear record retain the fields in its first flag. For a square
+retain the union of the fields in its two flags. These agree on the
+root fields and otherwise have disjoint pair sets. Matching the retained
+word against all placements of the flag or pair of flags gives the
+coefficient for that record. Each matching placement is used just
+once, regardless of flag automorphisms.
+
+The column of \(x\) restricted to the active roots identifies membership
+in \(U\) if all fields are \(1\), in \(R\) if no field is \(2\) and
+some field is \(0\), and outside \(E\) otherwise. In a quadratic
+record apply the same test to \(y\), and read the highest pair field
+to determine whether \(x,y\) are nonadjacent. These tests give all
+the factors in Table~\ref{tab:rules}.
+
+\paragraph{Enumerating the graphs.}
+Begin with the one-vertex graph. For each representative on \(m-1\)
+vertices, append the last column in all \(3^{m-1}\) ways. Reject a
+column exactly when the new vertex sends to some \(i\) and receives
+from some \(j\) with \(i\to j\). This excludes precisely the possible
+new triangles. Deleting a vertex from any admissible graph and
+relabelling the remainder as its representative proves that every
+class occurs. Repeatedly select the least remaining word and discard
+its entire permutation orbit from the candidate set. The numbers of
+representatives at orders \(2,3,4,5,6\) are respectively
+\[
+                         2,\quad 6,\quad 32,\quad 317,\quad 6{,}583 .
+\]
+In contrast to the count of distinct placements of a flag, the sum
+in~\eqref{eq:average} uses all \(m!\) permutations, with repetitions
+from automorphisms.
+
+\paragraph{Clearing denominators.}
+Write \(\lambda\) for the stage scale. In stage order the scales are
+\(10^{15},2^{30},2^{42},10^{24},10^{24},10^{24}\).
+For each stage take \(D_0\) to be the least common multiple of the
+denominators of the endpoints, \(\alpha\) (use \(1\) in Stage~1),
+and all \(r^2,2r,2rc\) at both endpoints. For each representative and
+endpoint the integer to be tested is
+\[
+               T(H,c)=m!\,D_0\lambda D(H,c).
+\]
+It is obtained by multiplying the factors of Table~\ref{tab:rules}
+by \(D_0\), multiplying by their integer entries, and summing over
+records and permutations. Check \(T(H,c)<0\) separately for every
+entry. Dividing the largest integer at each endpoint by
+\(m!D_0\lambda\) gives its normalized maximum.
+
+\paragraph{Simultaneous evaluation.}
+For clarity, the computation of several such integers in one sum can
+be justified by an a priori bound. For record \(j\) let \(M_j\) be
+the largest absolute linear coefficient or the largest diagonal entry
+of its Gram matrix. By Cauchy--Schwarz in~\eqref{eq:gram},
+\(\lvert Q_{ih}\rvert^2\le Q_{ii}Q_{hh}\), so every entry is bounded
+in absolute value by \(M_j\). There is at most one entry per record
+on each labelled word. Since \(0<c<1/2\) and \(0\le r,\alpha\le1\),
+each additional factor has absolute value at most \(6\). Thus
+\begin{equation}\label{eq:packing}
+                 |T(H,c)|\le 6m!D_0\sum_j M_j .
+\end{equation}
+
+For the stages of a fixed order, choose \(s\) so that \(2^{s-1}\)
+strictly exceeds every bound in~\eqref{eq:packing}. The checker uses
+\(s=72\) for order five and \(s=130\) for order six. Assign successive
+exponents \(\nu\), starting at zero, to the endpoints in stage order
+and encode their integers as \(\sum_\nu T_\nu 2^{s\nu}\).
+This encoding commutes with addition and multiplication by an integer
+coefficient. To decode a sum \(P\), take its residue \(t\) modulo
+\(2^s\) in \([-2^{s-1},2^{s-1})\), then replace \(P\) by
+\((P-t)/2^s\). By~\eqref{eq:packing}, \(t\) is exactly the next
+integer, including when it is negative. After the last digit the
+quotient must vanish. This gives the same signs and maxima as separate
+endpoint calculations.
+
+\subsection{Provenance and scope of the computation}
+
+The data for Stages~1--3 re-encode Umaru's \(689/2000\),
+\(427/1250\) and \(33827/100000\) certificates from the Apache-2.0
+archive~\cite{Umaru}. For Stages~4--6 the smaller coefficient
+\(\alpha\) strengthens the pointwise bound, but replacing \(\alpha\)
+in an existing score need not decrease that score on every graph.
+For instance, the term \(\alpha h_{xy}Q_{ih}\) increases when
+\(h_{xy}=1\), \(Q_{ih}<0\) and \(\alpha\) decreases. This is why we
+recomputed the factors.
+
+Starting with Umaru's final factors, we linearized the scores of the
+graphs closest to zero with respect to the factors and multipliers,
+then evaluated the quadratic expressions after each adjustment.
+A linear program adjusted the signed degree coefficients and
+nonnegative linear multipliers. The proof uses only the resulting
+integer rows. In particular, positive semidefiniteness follows from
+the supplied factorizations.
+
+As a separate check we regenerated Umaru's product tables and applied
+the corresponding rational product evaluator to the converted
+six-position coefficients. Each of the \(4\cdot2\cdot6{,}583=52{,}664\)
+endpoint values agreed with the direct permutation sum. The standalone
+calculation above reconstructs the products without these tables.
+Its exhaustive part concerns the finite list of sampled graphs and
+the integer inequalities. The reductions to that list, including
+Lemma~\ref{lem:missing} and the interval argument below, are proved
+analytically.
+
+The verifier also rejects 11 negative controls, each with its expected
+diagnosis. One inserts an induction rule into Stage~1 and writes the
+endpoints as \(689/2000\) and \(1378/4000\). Their rational values
+coincide, so only \texttt{d} and \texttt{S} are permitted.
+
+\section{Closing the intervals}\label{sec:closure}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+First suppose a triangle-free oriented graph of order \(n\) has
+minimum outdegree at least \(689n/2000\). Replace each vertex by
+\(2{,}000\) independent twins and put all prescribed arcs between the
+sets of twins. The resulting triangle-free oriented graph has order
+\(2000n\) and minimum outdegree at least \(689n\). Trim it to
+outdegree exactly \(689n\) at every vertex. At \(c=689/2000\),
+Stage~1 gives \(\E D(H,c)\ge0\) by~\eqref{eq:degree} and
+\eqref{eq:gram}, yet every possible \(H\) has strictly negative
+score by Table~\ref{tab:stages}. Thus \(c_*\le0.3445\).
+
+For any later stage write \([a,b]\) for its interval. The preceding
+stage gives \(c_*\le b\), and the displayed value of \(\alpha\)
+satisfies \(\alpha(1-b)\ge b\). In particular Stage~2 justifies the
+coefficient \(83/100\) in Stage~3 by Lemma~\ref{lem:missing}, and
+Stage~3 justifies \(64/125\) for the remaining stages.
+
+If a triangle-free oriented graph of order \(N\) has ratio at least
+\(a\), form the finite maximizer of Section~\ref{sec:local} up to
+order \(N\). Its ratio \(c\) belongs to \([a,b]\).
+The global bound \(b\) applies to arbitrary weightings in
+Lemma~\ref{lem:missing}, while the finite maximum \(c\) gives
+\eqref{eq:finite} on the induced subgraphs of this maximizer. Hence
+Lemma~\ref{lem:local} applies and \(\E D(H,c)\ge0\). For every \(H\)
+the affine function \(D(H,\cdot)\) is strictly negative at both
+\(a\) and \(b\), and so at \(c\). This contradiction proves
+\(c_*\le a\) and completes the induction.
+
+For the strict inequality, keep the Stage~6 coefficients and the
+upper endpoint \(b=0.33795\) fixed. All \(6{,}583\) affine functions
+are strictly negative at \(q\). By finiteness there is a common
+\(\varepsilon>0\) with \(q-\varepsilon>0\) such that all remain
+negative on \([q-\varepsilon,b]\). The hypothesis on \(\alpha\)
+depends only on \(b\). Repeating the same argument on the enlarged
+interval gives \(c_*\le q-\varepsilon<q\).
+
+The assertion about oriented graphs at minimum outdegree \(qn\)
+follows. A loopless simple digraph either contains a digon or is
+oriented, proving the short-cycle assertion as well.
+\end{proof}
+
+\section{Products, weights and finite orders}\label{sec:products}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For \(k\ge1\) recall the interval circulant \(D_k\)~\cite{BCW} on
+\(\mathbb Z/(3k+1)\mathbb Z\) with steps \(1,\ldots,k\). A sum of
+one, two or three steps lies between \(1\) and \(3k\), so there are
+no loops, digons or triangles. Its outdegree is \(k\), and
+\(k/(3k+1)\to1/3\).
+
+We use Bondy's lexicographic product construction~\cite[Proposition~1]{Bondy}.
+For nonempty triangle-free oriented graphs \(G,H\), form \(G[H]\)
+by replacing each vertex of \(G\) by a copy of \(H\) and each arc
+by all arcs in the prescribed direction
+between the corresponding copies. A triangle in one copy is impossible,
+one in two copies would require opposite arcs of \(G\), and one in
+three copies would project to a triangle of \(G\). Thus, writing
+\(d=\delta^+(G)\) and \(n=|G|\), we obtain the product bound
+used also in~\cite{Umaru},
+\[
+           c_*\ge\frac{\delta^+(G[H])}{|G[H]|}
+               =\frac{d+\delta^+(H)/|H|}{n}.
+\]
+Letting the ratio of \(H\) tend to \(c_*\) gives
+\begin{equation}\label{eq:product}
+                         d\le c_*(n-1).
+\end{equation}
+For \(n>1\) this is strictly less than \(q(n-1)\), as required.
+For \(n=1\) both sides of~\eqref{eq:product} vanish.
+\end{proof}
+
+\subsection*{Two weighted consequences}
+
+The same construction accounts for the weight of the vertex itself.
+For positive weights \(w\) on \(G\) we have
+\begin{equation}\label{eq:weightedproduct}
+             \min_i\{w(O_i)+c_*w_i\}\le c_*w(V).
+\end{equation}
+For rational weights, scale to integers. In the cell of \(i\), replace
+each vertex of \(H\) by \(w_i\) independent copies. Each vertex there
+has \(|H|w(O_i)\) external out-neighbors and at least
+\(w_i\delta^+(H)\) internal ones. The graph remains admissible and has
+order \(|H|w(V)\). Divide the resulting degree bound by \(|H|\) and
+take \(\delta^+(H)/|H|\to c_*\). Homogeneity and continuity give
+\eqref{eq:weightedproduct} for arbitrary positive weights. For \(n>1\)
+some \(i\) therefore satisfies
+\[
+                 w(O_i)<q\bigl(w(V)-w_i\bigr).
+\]
+Both~\eqref{eq:product} and~\eqref{eq:weightedproduct} hold independently
+of the numerical estimate for \(c_*\).
+
+The second consequence controls the total weight of missing pairs.
+Taking \(b=q\) in Lemma~\ref{lem:missing} yields
+\begin{equation}\label{eq:finalweighted}
+        33793\,w^{\mathsf T}Bw\ge66207\,k^2,\qquad
+        k=\min_i w(O_i).
+\end{equation}
+
+\subsection*{Rounding at one third}
+
+For \(n>1\), the conjectured threshold follows whenever
+\(\lceil n/3\rceil\ge q(n-1)\). Substituting \(n=3a,3a+1,3a+2\)
+gives the exact cutoffs for this comparison.
+\begin{center}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+Order & Condition & Largest order covered\\
+\midrule
+\(3a\)   & \(1379a\le33793\)  & 72\\
+\(3a+1\) & \(1379a\le100000\) & 217\\
+\(3a+2\) & \(1379a\le66207\)  & 146\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular all orders through \(74\) are covered, including the
+trivial case \(n=1\). At the next multiple of three, \(n=75\), the
+comparison fails. More generally,~\eqref{eq:product} shows why the
+nonstrict asymptotic bound \(c_*\le1/3\) would suffice for the strict
+finite assertion.
+
+\section{Structural restrictions and extremal examples}\label{sec:structure}
+
+\subsection{Two-paths and the choice of weights}
+
+For an arc \(i\to j\), the four sets
+\[
+     O_i\cap O_j,\quad O_i\cap I_j,\quad I_i\cap O_j,\quad I_i\cap I_j
+\]
+consist respectively of common successors, intermediate vertices,
+triangle completions and common predecessors. The third set is empty.
+If \(T\) is the number of transitive triples, summing the sizes of
+any one of the other sets over all arcs gives \(T\). In a transitive
+triple the arc singled out in the three counts is respectively the
+source-to-middle, source-to-sink or middle-to-sink arc. Thus, writing
+\(e(X)\) for the number of arcs induced by \(X\), we have
+\[
+      T=\sum_i e(O_i)=\sum_i e(I_i),\qquad
+      P_{\rm ind}=\sum_i d_i^-d_i^+-T ,
+\]
+where \(P_{\rm ind}\) counts induced directed paths of length two
+and \(d_i^\pm\) are the two degrees of \(i\). Indeed the two ends of
+such a walk are distinct by orientation, and the only possible extra
+arc is a shortcut. For a \(d\)-out-regular graph the last expression
+is \(nd^2-T\).
+
+These counts do not specify the missing weight at a tight vertex.
+One natural way to choose a second weighting would be the stationary
+law of the walk that takes a uniformly random outgoing arc at each
+step. Even in an out-regular graph this can lower the minimum outgoing
+mass. On \(0,\ldots,7\), let both vertices of
+\(\{2i,2i+1\}\) send to both vertices of the next pair cyclically,
+then replace \(0\to3\) by \(0\to1\). The graph is \(2\)-out-regular.
+Its cross arcs follow a directed four-cycle, and its sole internal
+arc cannot complete a triangle. The probability vector
+\[
+                    \pi=\frac1{34}(4,6,5,3,4,4,4,4)
+\]
+is stationary, since \(\pi(I_i)=2\pi_i\) for every \(i\).
+Yet \(\pi(O_1)=8/34<1/4\), the latter being the outgoing mass under
+the uniform law. The multiplier in~\eqref{eq:mult} equates
+incoming mass with missing mass and is supported on the tight rows.
+
+\subsection{An inverse and a contraction test}
+
+Suppose there is a triangle-free oriented graph of least order \(n\)
+with minimum outdegree at least \(k=\lceil n/3\rceil\). Trim it to
+outdegree \(k\) at each vertex. It is strongly connected, since a
+proper sink component would retain all \(k\) outgoing arcs at each
+of its vertices and contradict minimality. Its adjacency matrix has
+\[
+ A\one=k\one,\qquad \rho(A)=k,\qquad
+ \tr A=\tr A^2=\tr A^3=0,\qquad (A^2)_{ij}A_{ji}=0\quad(i,j\in V).
+\]
+Here the row sum bounds the spectral radius from above and gives an
+eigenvalue. The remaining identities count closed walks. In particular
+the summands in the expansion of \(\tr A^3\) are nonnegative, giving
+the pointwise condition.
+
+We now allow arbitrary positive weights. This permits a minimality
+argument in which a vertex is lost when its weight first reaches
+zero. For \(a,b>0\) define
+\[
+                 M=aA+bI-bJ.
+\]
+Call a nonempty oriented graph \emph{feasible} for \((a,b)\) if there
+exists \(x>0\) with \(Mx>0\), both inequalities being coordinatewise.
+Equivalently \(a x(O_i)>b(x(V)-x_i)\) for every \(i\). For
+\(T\subseteq V\), define
+\[
+   K(T)=\left\{i\in T:\ O_i\subseteq T
+                   \ \text{and}\ O_l\subseteq T\text{ for all }l\in O_i\right\}.
+\]
+These are the vertices whose closed out-ball of radius two lies in
+\(T\).
+
+\begin{proposition}\label{prop:inverse}
+The triangle case of the Caccetta--H\"aggkvist conjecture fails if and
+only if there is a feasible triangle-free oriented graph for
+\((a,b)=(3,1)\). For fixed \(a,b>0\), suppose a feasible triangle-free
+oriented graph is chosen with the fewest vertices and, subject to
+this, the fewest arcs. Then the following conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.1em,itemsep=2pt]
+\item \(M\) is invertible and \(P=M^{-1}\) is entrywise nonnegative.
+\item Every arc \(i\to j\) satisfies \(aP_{ji}\ge1\).
+\item Whenever \(|V\setminus T|\ge2\), for each \(j\in V\) we have
+\begin{equation}\label{eq:contract}
+           a\sum_{i\in K(T)}P_{ij}\le b\sum_{i\in T}P_{ij}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Feasibility is semipositivity of \(M\), since a nonnegative vector
+with strictly positive image can be perturbed to a positive one.
+Minimal order forces minimal semipositivity. If deleting a column
+preserved semipositivity, deleting the corresponding row as well
+would give a feasible proper induced subgraph. Thus \textup{(i)}
+follows from the characterization of minimally semipositive square
+matrices by Johnson, Kerr and Stanford~\cite[Theorem~3.4]{JKS}.
+We give a direct proof, interpret the inverse entries as tests for
+arc deletion and use contraction to obtain the closed out-ball
+inequality~\eqref{eq:contract}.
+
+\begin{proof}
+For \((3,1)\), a counterexample has \(M\one\ge\one\). Conversely a
+feasible graph has at least two vertices, since a single vertex has
+\(M=0\). By~\eqref{eq:weightedproduct} there is an \(i\) with
+\[
+       \tfrac13(x(V)-x_i)<x(O_i)\le c_*(x(V)-x_i).
+\]
+Thus \(c_*>1/3\), and the definition of the supremum gives a finite
+counterexample.
+
+Fix a feasible vector \(x\) for the minimal graph. If \(M\) has a
+nonzero null vector \(z\), change its sign if necessary so that some
+\(z_i<0\). With
+\[
+                   t=\min_{z_i<0}\frac{x_i}{-z_i},
+\]
+the vector \(x+tz\) is nonnegative, has a zero coordinate and still
+has strictly positive image under \(M\). Its support is nonempty.
+Restricting the vector and the rows to this support gives a feasible
+proper induced subgraph, since the new matrix is the corresponding
+principal submatrix. This contradiction proves invertibility. If a
+column \(Pe_j\) has a negative entry, take \(z=Pe_j\) in the same
+argument. The image is now \(Mx+te_j>0\), again a contradiction.
+
+For an arc \(i\to j\), deletion changes the matrix to
+\(M'=M-ae_i e_j^{\mathsf T}\). In fact deletion preserves feasibility
+exactly when \(aP_{ji}<1\). To see sufficiency, put \(z=P\one\).
+It is positive because the nonnegative invertible matrix \(P\)
+has no zero row. For \(aP_{ji}<1\) we use the rank-one
+Sherman--Morrison update~\cite{SM}. Direct multiplication gives
+\[
+             M'\left(z+\frac{a z_j}{1-aP_{ji}}Pe_i\right)=\one .
+\]
+The vector in parentheses is positive. Conversely, if \(M'x=y>0\)
+for \(x>0\), then \(x=Py+a x_jPe_i\). Since \(Py>0\), its \(j\)-th
+coordinate gives \(x_j>a x_jP_{ji}\). This converse includes the
+singular boundary \(aP_{ji}=1\), where \(M'Pe_i=0\).
+Arc minimality now gives \textup{(ii)}.
+
+Finally contract \(V\setminus T\) to a vertex \(v\) of weight
+\(x(V\setminus T)\), keeping the arcs and weights within \(T\).
+Let \(i\in T\) send to \(v\) if it formerly sent anywhere outside
+\(T\), and let \(v\) send precisely to \(K(T)\). No vertex of
+\(K(T)\) sends outside \(T\), so there is no digon. No out-neighbor
+of a vertex of \(K(T)\) sends outside \(T\) either, so there is no
+triangle through \(v\). At each old vertex of \(T\) the outgoing
+weight can only increase and the right side of its feasibility
+inequality is unchanged. At \(v\) the inequality would hold if
+\(a x(K(T))>b x(T)\). Since at least two vertices were contracted,
+minimality forces \(a x(K(T))\le b x(T)\) for every feasible \(x\).
+Now \(x=P(e_j+\varepsilon\one)\) is feasible for every
+\(\varepsilon>0\). Letting \(\varepsilon\downarrow0\) proves
+\eqref{eq:contract}.
+\end{proof}
+
+\paragraph{Consequences and calibration.}
+For \((a,b)=(3,1)\) in Proposition~\ref{prop:inverse}, put
+\(x=P\one\), \(W=\sum_i x_i\), and \(m=|G|\). Then
+\(3x(O_i)=W-x_i+1\) for every \(i\). By the weighted product bound
+in Section~\ref{sec:products}, some \(i\) satisfies
+\[
+                      1<(3q-1)(W-x_i).
+\]
+Also \(3PA=I+PJ-P\). Its \(i\)-th diagonal entry and the deletion
+criterion for each arc into \(i\) give
+\[
+       1+x_i-P_{ii}=3\sum_{j\in I_i}P_{ij}\ge d_i^-,
+       \qquad W\ge e(V)-m+\tr P .
+\]
+
+To calibrate the three tests, take \(D_1,D_2\), of orders four and
+seven, at \((a,b)=(31,10)\). Their row margins
+\(31k-10(3k)\) are \(1\) and \(2\), respectively. Both pass all three
+tests. For example, their inverse matrices are circulant, with first
+columns \(z/D\) given in vertex order starting at zero by
+\[
+\begin{array}{c@{\qquad}r@{\qquad}l}
+ k & D & z^{\mathsf T}\\
+ \midrule
+ 1 & 22281 & (5410,6161,5200,5510)\\
+ 2 & 736837082 & (50658299,50623901,75648341,26866059,\\
+   & & \phantom{(}67575941,42602279,54443721).
+\end{array}
+\]
+Indeed \(Mz=De_0\) in each case, and \(31z_t\ge D\) for
+\(1\le t\le k\). For \(k=1\) the closed out-ball has size three,
+so \(K(T)\) is empty for the relevant \(T\). For \(k=2\) the ball
+at \(i\) consists of \(i,\ldots,i+4\) cyclically. Since \(|T|\le5\),
+a nonempty \(K(T)\) then consists of just the first vertex of one
+such interval. For the second vector above,
+\[
+        \min_{i\in\mathbb Z/7\mathbb Z}
+        \left(10\sum_{t=0}^4 z_{i+t}-31z_i\right)=326264839>0,
+\]
+which verifies~\eqref{eq:contract} by translation. At \((3,1)\) the
+same graphs have \(M\one=0\).
+
+\subsection{Two families far apart in edit distance}
+
+Bondy~\cite[Proposition~1]{Bondy} observed that triangle-free oriented
+graphs with constant outdegree \((n-1)/3\) are closed under
+lexicographic products.
+Razborov~\cite[Section~2]{RazExt} generalized the construction by
+allowing different substitutions in different cells. To distinguish
+a power of the directed four-cycle from the interval circulant
+\(D_k\)~\cite{BCW}, we count nonadjacent pairs in out-neighborhoods.
+
+\begin{proposition}\label{prop:separation}
+Let \(B_j\) be the \(j\)-fold lexicographic power of the directed
+four-cycle, with \(j\ge2\), and put \(n=4^j=3k+1\) and \(s=n/4\).
+Both \(B_j\) and the interval circulant \(D_k\) are triangle-free
+and have outdegree \((n-1)/3\) at every vertex. Under every relabelling, the number of
+unordered pairs with different arc states in the two graphs is at
+least
+\[
+                    \frac{n s(s-1)}{6(n-2)}\sim\frac{n^2}{96}.
+\]
+\end{proposition}
+
+\begin{proof}
+Take \(B_0\) to be a single vertex and \(B_j=D_1[B_{j-1}]\).
+The product argument gives triangle-freeness and the degree recursion
+\(d_j=4^{j-1}+d_{j-1}\) with \(d_0=0\), so \(d_j=(4^j-1)/3\).
+
+Count triples on which a vertex sends to two nonadjacent vertices.
+In \(D_k\) the \(k\) successors of every vertex induce a tournament,
+since two such successors differ by at most \(k-1\) in their linear
+order. Thus the count is zero. In \(B_j\), each vertex sends to all
+\(s\) vertices of the next top-level cell. This copy of \(B_{j-1}\)
+contains
+\[
+                 \binom{s}{2}-\frac{s(s-1)}{3}=\frac{s(s-1)}6
+\]
+missing pairs. Each counted triple has a unique source, so at least
+\(ns(s-1)/6\) distinct triples must change. A changed pair affects at
+most \(n-2\) triples, giving the assertion.
+\end{proof}
+
+In fact \(B_j\) is itself a circulant. Label its vertices modulo
+\(4^j\) by taking the successive cell indices as base-four digits,
+starting with the least significant digit. For distinct \(x,y\), the
+first differing digit determines adjacency. Thus \(x\to y\) exactly
+when the least significant nonzero digit of \(y-x\bmod 4^j\) is \(1\).
+The separation is therefore specific to the interval circulant \(D_k\).
+
+Both families have minimum outdegree ratio tending to \(1/3\).
+This rules out stability with respect to a single model under this
+density condition alone. If both families were within \(o(n^2)\)
+pair edits of the same model at each order, composing the two
+relabellings would contradict Proposition~\ref{prop:separation}.
+
+\paragraph{Checks on examples.}
+Besides the exhaustive calculation of Section~\ref{sec:arithmetic},
+the accompanying program checks the degree, missing-pair and path
+identities or inequalities on \(472\) weighted instances, including
+circulants, unequal blow-ups, arc deletions and randomly constructed
+triangle-free graphs. It also checks the stationary example, the two
+small inverses by exact elimination and every eligible contraction
+for them, and the degrees and triple counts in the first four
+substitution levels. These finite checks illustrate the arguments
+above. The proofs of Propositions~\ref{prop:inverse}
+and~\ref{prop:separation} apply to arbitrary orders.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCW}
+M. Behzad, G. Chartrand and C. E. Wall,
+On minimal regular digraphs with given girth, \emph{Fund. Math.}
+\textbf{69} (1970), no.~3, 227--231. \doi{10.4064/fm-69-3-227-231}.
+
+\bibitem{Bondy}
+J. A. Bondy,
+Counting subgraphs: a new approach to the Caccetta--H\"aggkvist
+conjecture, \emph{Discrete Math.} \textbf{165/166} (1997), 71--80.
+\doi{10.1016/S0012-365X(96)00162-8}.
+
+\bibitem{Burbulla}
+S. Burbulla,
+\emph{Pure-kernel Lean 4 proof of the \(679/2000\) (\(0.3395n\))
+upper bound for the triangle case of the Caccetta--H\"aggkvist
+conjecture}, 2026.
+\href{https://github.com/samuelburbulla/caccetta-haggkvist-bound}
+{\nolinkurl{github.com/samuelburbulla/caccetta-haggkvist-bound}}.
+
+\bibitem{CH}
+L. Caccetta and R. H\"aggkvist,
+On minimal digraphs with given girth, in
+\emph{Proceedings of the Ninth Southeastern Conference on
+Combinatorics, Graph Theory, and Computing} (Boca Raton, FL, 1978),
+Congressus Numerantium, vol.~XXI, Utilitas Math., Winnipeg, 1978,
+181--187.
+
+\bibitem{CKLS}
+K. Chen, S. Karson, D. Liu and J. Shen,
+On the Chudnovsky--Seymour--Sullivan conjecture on cycles in
+triangle-free digraphs, \emph{Electron. J. Linear Algebra}
+\textbf{28} (2015), 117--123.
+\doi{10.13001/1081-3810.1947}.
+
+\bibitem{CSS}
+M. Chudnovsky, P. Seymour and B. Sullivan,
+Cycles in dense digraphs, \emph{Combinatorica} \textbf{28} (2008),
+no.~1, 1--18. \doi{10.1007/s00493-008-2331-z}.
+
+\bibitem{DHP}
+M. Dunkum, P. Hamburger and A. P\'or,
+Destroying cycles in digraphs, \emph{Combinatorica} \textbf{31}
+(2011), no.~1, 55--66. \doi{10.1007/s00493-011-2589-4}.
+
+\bibitem{HHK}
+P. Hamburger, P. Haxell and A. Kostochka,
+On directed triangles in digraphs, \emph{Electron. J. Combin.}
+\textbf{14} (2007), no.~1, Note~19. \doi{10.37236/1020}.
+
+\bibitem{HKN}
+J. Hladk\'y, D. Kr\'al' and S. Norin,
+Counting flags in triangle-free digraphs, \emph{Combinatorica}
+\textbf{37} (2017), no.~1, 49--76. \doi{10.1007/s00493-015-2662-5}.
+
+\bibitem{JKS}
+C. R. Johnson, M. K. Kerr and D. P. Stanford,
+Semipositivity of matrices, \emph{Linear Multilinear Algebra}
+\textbf{37} (1994), no.~4, 265--271. \doi{10.1080/03081089408818329}.
+
+\bibitem{Razborov}
+A. A. Razborov,
+Flag algebras, \emph{J. Symbolic Logic} \textbf{72} (2007), no.~4,
+1239--1282. \doi{10.2178/jsl/1203350785}.
+
+\bibitem{RazExt}
+A. A. Razborov,
+On the Caccetta--H\"aggkvist conjecture with forbidden subgraphs,
+\emph{J. Graph Theory} \textbf{74} (2013), no.~2, 236--248.
+\doi{10.1002/jgt.21707}.
+\href{https://arxiv.org/abs/1107.2247}{\texttt{arXiv:1107.2247}}.
+
+\bibitem{Shen}
+J. Shen,
+Directed triangles in digraphs, \emph{J. Combin. Theory Ser. B}
+\textbf{74} (1998), no.~2, 405--407. \doi{10.1006/jctb.1998.1839}.
+
+\bibitem{SM}
+J. Sherman and W. J. Morrison,
+Adjustment of an inverse matrix corresponding to a change in one
+element of a given matrix, \emph{Ann. Math. Statist.}
+\textbf{21} (1950), no.~1, 124--127. \doi{10.1214/aoms/1177729893}.
+
+\bibitem{Sullivan}
+B. D. Sullivan,
+\emph{Extremal Problems in Digraphs}, Ph.D. dissertation,
+Princeton University, 2008.
+
+\bibitem{Umaru}
+N. Umaru,
+\emph{Triangle bounds for the Caccetta--H\"aggkvist conjecture},
+Zenodo, 2026. \doi{10.5281/zenodo.24853002}.
+\href{https://github.com/hhmm-umr/caccetta-haggkvist-triangle-bounds}
+{\nolinkurl{hhmm-umr/caccetta-haggkvist-triangle-bounds}},
+Apache-2.0, commit
+\href{https://github.com/hhmm-umr/caccetta-haggkvist-triangle-bounds/tree/b6c3ac94aafaadfe1aec2898c916d9cb6597b32f}
+{\texttt{b6c3ac94aafaadfe1aec2898c916d9cb6597b32f}}.
+
+\bibitem{Xiang}
+C. Xiang,
+\emph{Improved out-degree density thresholds for the
+Caccetta--H\"aggkvist conjecture via exact-rational order-6 flag
+algebra certificates}, 2026.
+\href{https://hexagonmath.org/2612.00396}{\texttt{hexagon:2612.00396}}.
+\doi{10.5281/zenodo.24792731}.
+
+\end{thebibliography}
+\end{document}
